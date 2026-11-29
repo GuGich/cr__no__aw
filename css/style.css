@@ -6074,3 +6074,169 @@ body.page-leave {
         animation: none;
     }
 }
+
+
+footer .footer-top .brand {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+footer .footer-top .brand a {
+    display: flex;
+    align-items: center;
+}
+
+footer .footer-top .brand img {
+    display: block;
+    max-width: 115px;
+    max-height: 34px;
+    width: auto;
+    object-fit: contain;
+}
+
+footer .footer-top .brand .footer-cloudflare {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #77736d;
+    opacity: .7;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+footer .footer-cloudflare svg {
+    width: 25px;
+    height: 20px;
+    fill: currentColor;
+}
+
+@media (max-width: 600px) {
+    footer .footer-top .brand {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    footer .footer-top .brand img {
+        max-width: 85px;
+        max-height: 27px;
+    }
+}
+
+
+/* =========================================
+   CREATIVE AWARDS — ATMOSPHERIC BACKGROUND
+   ========================================= */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Слой эффектов позади всего контента */
+.ca-atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(184,147,79,.10), transparent 55%),
+        radial-gradient(ellipse at 10% 70%, rgba(120,83,34,.07), transparent 45%);
+}
+
+/* Световые лучи */
+.ca-atmosphere::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background:
+        linear-gradient(
+            115deg,
+            transparent 43%,
+            rgba(232,200,135,.035) 48%,
+            rgba(232,200,135,.10) 50%,
+            rgba(232,200,135,.025) 52%,
+            transparent 57%
+        ),
+        linear-gradient(
+            65deg,
+            transparent 35%,
+            rgba(232,200,135,.045) 49%,
+            transparent 63%
+        );
+    animation: ca-rays 28s ease-in-out infinite alternate;
+    transform-origin: center;
+}
+
+/* Мягкое золотое свечение */
+.ca-atmosphere::after {
+    content: "";
+    position: absolute;
+    width: 65vw;
+    height: 65vw;
+    max-width: 900px;
+    max-height: 900px;
+    left: 50%;
+    top: 35%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        circle,
+        rgba(184,147,79,.075),
+        rgba(184,147,79,.025) 35%,
+        transparent 70%
+    );
+    animation: ca-glow 12s ease-in-out infinite alternate;
+}
+
+@keyframes ca-rays {
+    from { transform: rotate(-7deg) translateX(-3%); }
+    to   { transform: rotate(7deg) translateX(3%); }
+}
+
+@keyframes ca-glow {
+    from { opacity: .45; scale: .85; }
+    to   { opacity: 1; scale: 1.15; }
+}
+
+/* Частицы */
+.ca-particle {
+    position: absolute;
+    width: var(--size, 3px);
+    height: var(--size, 3px);
+    border-radius: 50%;
+    background: #e8c887;
+    opacity: 0;
+    box-shadow: 0 0 9px 2px rgba(232,200,135,.35);
+    animation: ca-float var(--duration, 12s) linear infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes ca-float {
+    0% {
+        transform: translate3d(0, 30px, 0);
+        opacity: 0;
+    }
+    15% { opacity: .65; }
+    75% { opacity: .35; }
+    100% {
+        transform: translate3d(var(--drift, 30px), -110vh, 0);
+        opacity: 0;
+    }
+}
+
+/* Уменьшение эффектов на слабых устройствах */
+@media (max-width: 700px) {
+    .ca-atmosphere::before {
+        opacity: .5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ca-atmosphere *,
+    .ca-atmosphere::before,
+    .ca-atmosphere::after {
+        animation: none !important;
+    }
+}
