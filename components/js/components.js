@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "20261222";
+  const VERSION = "20261225";
 
   async function loadComponent(selector, path) {
     const container = document.querySelector(selector);
