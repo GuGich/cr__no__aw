@@ -117,6 +117,17 @@
 
     syncVideo();
     heroVideo.addEventListener("loadeddata", syncVideo);
+    heroVideo.addEventListener("stalled", function () {
+      window.setTimeout(syncVideo, 1200);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) syncVideo();
+    });
+    window.addEventListener("pageshow", syncVideo);
+    document.addEventListener("pointerdown", syncVideo, {
+      once: true,
+      passive: true,
+    });
 
     if (typeof motion.addEventListener === "function") {
       motion.addEventListener("change", syncVideo);
