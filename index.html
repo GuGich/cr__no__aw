@@ -13,7 +13,7 @@
     <link rel="manifest" href="manifest.json" />
     <link rel="canonical" href="https://creativeawards.fun/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="stylesheet" href="css/broadcast.css?v=20261223" />
+    <link rel="stylesheet" href="css/broadcast.css?v=20261224" />
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -73,16 +73,45 @@
             </div>
 
             <div class="hero-art">
+              <span class="art-platform" aria-hidden="true"></span>
               <span class="art-glow" aria-hidden="true"></span>
               <img
-                src="images/broadcast/hero.webp"
+                id="heroArt"
+                src="images/broadcast/heroes/hero-02.webp"
                 alt="Арт церемонии Creative Awards"
-                width="1400"
-                height="1400"
+                width="900"
+                height="900"
                 fetchpriority="high"
               />
-              <span class="art-label">05 / 2026</span>
             </div>
+            <script>
+              (() => {
+                const img = document.getElementById("heroArt");
+                if (!img) return;
+
+                const variants = [
+                  ["images/broadcast/heroes/hero-01.webp", 20],
+                  ["images/broadcast/heroes/hero-02.webp", 20],
+                  ["images/broadcast/heroes/hero-03.webp", 20],
+                  ["images/broadcast/heroes/hero-04.webp", 14.5],
+                  ["images/broadcast/heroes/hero-05.webp", 20],
+                  ["images/broadcast/heroes/hero-06.webp", 5],
+                  ["images/broadcast/heroes/hero-07.webp", 0.5],
+                ];
+
+                let roll =
+                  Math.random() *
+                  variants.reduce((sum, [, weight]) => sum + weight, 0);
+
+                for (const [src, weight] of variants) {
+                  roll -= weight;
+                  if (roll <= 0) {
+                    img.src = src;
+                    break;
+                  }
+                }
+              })();
+            </script>
           </div>
 
           <div class="lower-third">
