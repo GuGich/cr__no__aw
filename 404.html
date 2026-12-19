@@ -7,53 +7,55 @@
 <title>404 — Creative Awards</title>
 
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="/css/style.css?v=20261218">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/broadcast.css?v=20261219" />
+<link rel="stylesheet" href="css/style.css?v=20261218">
+<link rel="stylesheet" href="css/broadcast.css?v=20261220">
 </head>
 
 <body class="error-body">
 <div id="site-header"></div>
 
-<div class="error-page">
-
-    <div class="error-bg"></div>
-
-    <div class="ca-light-rays">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-
-<div class="error-content">
-
-    <div class="error-code">404</div>
-
-    <h1>Страница не найдена</h1>
-
-    <div class="error-description">
+<main class="bc-404">
+  <section class="error-page" aria-labelledby="error-title">
+    <div class="error-content">
+      <div class="eyebrow">Ошибка 404</div>
+      <h1 id="error-title">Страница не найдена</h1>
+      <p class="error-description">
         Кажется, эта страница не прошла финальный отбор Creative Awards.
+      </p>
+      <div class="error-actions">
+        <a href="index.html" class="btn-vote">Вернуться на главную</a>
+        <a href="faq.html" class="error-secondary">Частые вопросы →</a>
+      </div>
     </div>
 
-    <a href="index.html" class="btn-vote">Вернуться на главную</a>
+    <div class="error-code-wrap" aria-hidden="true">
+      <span class="error-code-label">Ошибка / 404</span>
+      <div class="error-code">404</div>
+      <div class="error-code-meta">
+        <span>Creative Awards 2026</span>
+        <span>Страница не найдена</span>
+      </div>
+    </div>
+  </section>
 
-</div>
-
-</div>
+  <section class="error-links-section">
+    <div class="error-links-head">
+      <span class="eyebrow">Куда дальше</span>
+    </div>
+    <nav class="error-links" aria-label="Основные разделы сайта">
+      <a href="nominees.html"><span class="num">01</span><span class="name">Номинанты</span><span class="arrow">↗</span></a>
+      <a href="winners.html"><span class="num">02</span><span class="name">Архив победителей</span><span class="arrow">↗</span></a>
+      <a href="rules.html"><span class="num">03</span><span class="name">Правила</span><span class="arrow">↗</span></a>
+      <a href="status.html"><span class="num">04</span><span class="name">Статус заявки</span><span class="arrow">↗</span></a>
+    </nav>
+  </section>
+</main>
 
 <div id="site-footer"></div>
 <script src="components/js/components.js?v=20261219"></script>
 <script src="js/broadcast.js?v=20261219"></script>
-<link rel="stylesheet" href="css/broadcast.css?v=20261219" />
 </body>
 </html>
