@@ -115,8 +115,16 @@
       }
     };
 
+    var clearPoster = function () {
+      if (heroVideo.hasAttribute("poster")) {
+        heroVideo.removeAttribute("poster");
+      }
+    };
+
+    clearPoster();
     syncVideo();
     heroVideo.addEventListener("loadeddata", syncVideo);
+    heroVideo.addEventListener("playing", clearPoster);
     heroVideo.addEventListener("stalled", function () {
       window.setTimeout(syncVideo, 1200);
     });
