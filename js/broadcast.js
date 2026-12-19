@@ -173,6 +173,41 @@
     setInterval(tick, 1000);
   }
 
+  function initTicker() {
+    var track = document.querySelector("[data-ticker]");
+    var set = track && track.querySelector(".ticker-set");
+
+    if (!track || !set) return;
+
+    track.classList.remove("is-running");
+    track.style.animation = "none";
+
+    track.querySelectorAll(".ticker-set").forEach(function (copy, index) {
+      if (index > 0) copy.remove();
+    });
+
+    var setWidth = set.getBoundingClientRect().width;
+
+    if (!setWidth) return;
+
+    var copies = Math.max(2, Math.ceil(window.innerWidth / setWidth) + 1);
+
+    for (var i = 1; i < copies; i += 1) {
+      track.appendChild(set.cloneNode(true));
+    }
+
+    track.style.setProperty("--ticker-distance", setWidth + "px");
+    track.style.setProperty(
+      "--ticker-duration",
+      Math.max(12, setWidth / 55) + "s",
+    );
+
+    // Перезапускаем анимацию уже с точной шириной одного набора.
+    void track.offsetWidth;
+    track.style.animation = "";
+    track.classList.add("is-running");
+  }
+
   function initReveal() {
     var items = document.querySelectorAll("[data-reveal]");
 
@@ -204,11 +239,23 @@
 
   document.addEventListener("components:ready", initHeader);
 
+  var tickerResize;
+
+  window.addEventListener("resize", function () {
+    clearTimeout(tickerResize);
+    tickerResize = setTimeout(initTicker, 220);
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(initTicker);
+  }
+
   // Если компоненты уже вставлены (или страница без fetch-шапки).
   document.addEventListener("DOMContentLoaded", function () {
     initHeader();
     initVideo();
     initCountdown();
+    initTicker();
     initReveal();
   });
 })();

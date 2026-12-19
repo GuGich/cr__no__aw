@@ -749,56 +749,6 @@ main[id] {
   padding-bottom: 34px;
 }
 
-.art-platform {
-  position: absolute;
-  left: 50%;
-  bottom: 12px;
-  z-index: 1;
-  width: min(58%, 300px);
-  height: 42px;
-  transform: translateX(-50%);
-  border: 1px solid rgba(232, 200, 135, 0.42);
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 50% 22%,
-    rgba(232, 200, 135, 0.24),
-    rgba(30, 23, 16, 0.88) 54%,
-    rgba(8, 7, 6, 0.3) 100%
-  );
-  box-shadow:
-    0 20px 48px rgba(0, 0, 0, 0.68),
-    inset 0 0 22px rgba(232, 200, 135, 0.13);
-}
-
-.art-platform::before {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 15px;
-  z-index: -1;
-  height: 26px;
-  content: "";
-  border: 1px solid rgba(232, 200, 135, 0.18);
-  border-top: 0;
-  border-radius: 0 0 50% 50% / 0 0 100% 100%;
-  background: linear-gradient(180deg, #241b12, #0a0806);
-}
-
-.art-platform::after {
-  position: absolute;
-  top: 7px;
-  right: 16%;
-  left: 16%;
-  height: 1px;
-  content: "";
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(232, 200, 135, 0.5),
-    transparent
-  );
-}
-
 .art-glow {
   position: absolute;
   left: 50%;
@@ -1409,45 +1359,6 @@ h2 em {
 
 /* манифест */
 
-.hof-quote-band {
-  display: grid;
-  grid-template-columns: minmax(0, 0.32fr) minmax(0, 0.68fr);
-  gap: clamp(20px, 4vw, 56px);
-  align-items: center;
-  margin-top: clamp(30px, 4.6vw, 56px);
-  padding: clamp(22px, 3vw, 34px) 0;
-  border-top: 1px solid var(--line-hard);
-  border-bottom: 1px solid var(--line);
-}
-
-.hof-quote-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--gold);
-  font: 600 10px/1.4 var(--display);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-}
-
-.hof-quote-label i {
-  color: var(--gold-2);
-  font-size: 12px;
-  font-style: normal;
-}
-
-.hof-quote {
-  max-width: 26ch;
-  color: var(--ink);
-  font: 600 clamp(23px, 3vw, 40px) / 1.18 var(--serif);
-}
-
-.hof-quote em {
-  display: block;
-  color: var(--gold);
-  font-style: italic;
-}
-
 /* критерии */
 
 .hof-criteria-block {
@@ -1789,17 +1700,6 @@ h2 em {
     max-height: 100%;
   }
 
-  .art-platform {
-    bottom: 14px;
-    width: min(56%, 220px);
-    height: 32px;
-  }
-
-  .art-platform::before {
-    top: 12px;
-    height: 20px;
-  }
-
   .lower-third {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -2075,12 +1975,6 @@ h2 em {
     display: inline;
   }
 
-  .hof-quote-band {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    align-items: start;
-  }
-
   .hof-criteria-head {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -2152,10 +2046,6 @@ h2 em {
     letter-spacing: 0.16em;
   }
 
-  .hof-quote {
-    font-size: 22px;
-  }
-
   .hof-criteria {
     grid-template-columns: 1fr;
   }
@@ -2192,10 +2082,6 @@ h2 em {
   .hof-figure figcaption {
     font-size: 8.5px;
     letter-spacing: 0.14em;
-  }
-
-  .hof-quote {
-    font-size: 20px;
   }
 }
 
@@ -6351,7 +6237,9 @@ body.winners-page .past-video:hover img {
 body.winners-page .video-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(6, 5, 4, 0.88), transparent 55%);
+  background:
+    radial-gradient(circle at 50% 46%, rgba(6, 5, 4, 0.18), transparent 42%),
+    linear-gradient(0deg, rgba(6, 5, 4, 0.4), transparent 34%);
   pointer-events: none;
 }
 
@@ -6373,34 +6261,6 @@ body.winners-page .past-video:hover .video-play {
   background: rgba(184, 147, 79, 0.28);
   border-color: var(--gold);
   transform: translate(-50%, -50%) scale(1.05);
-}
-
-body.winners-page .video-meta {
-  position: absolute;
-  right: 24px;
-  bottom: 20px;
-  left: 24px;
-  z-index: 2;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  text-align: left;
-  pointer-events: none;
-}
-
-body.winners-page .video-meta span {
-  color: var(--gold);
-  font: 700 8px/1 var(--sans);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-body.winners-page .video-meta strong {
-  color: var(--ink);
-  font: 500 clamp(18px, 2vw, 26px) / 1 var(--display);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
 }
 
 @media (max-width: 900px) {
@@ -6453,16 +6313,6 @@ body.winners-page .video-meta strong {
     width: 58px;
     height: 58px;
     font-size: 20px;
-  }
-
-  body.winners-page .video-meta {
-    right: 16px;
-    bottom: 14px;
-    left: 16px;
-  }
-
-  body.winners-page .video-meta span {
-    font-size: 7px;
   }
 }
 
@@ -6837,15 +6687,6 @@ header.bar .logo {
   padding: 0;
   line-height: 0;
 }
-
-header.bar .logo-img {
-  display: block;
-  width: auto;
-  height: 46px;
-  filter: brightness(1.12) saturate(1.06)
-    drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
-}
-
 header.bar .date-chip {
   display: flex;
   flex-direction: row;
@@ -6869,25 +6710,6 @@ header.bar .date-chip:hover {
     rgba(9, 8, 7, 0.7);
   transform: translateY(-1px);
 }
-
-.date-chip-icon {
-  display: grid;
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
-  place-items: center;
-  border: 1px solid var(--gold-3);
-  color: var(--gold);
-  transition:
-    background 0.25s ease,
-    color 0.25s ease;
-}
-
-header.bar .date-chip:hover .date-chip-icon {
-  background: var(--gold);
-  color: #100d09;
-}
-
 .date-chip-text {
   display: flex;
   flex-direction: column;
@@ -6913,21 +6735,10 @@ header.bar .date-chip-text span {
   header.bar {
     gap: 12px;
   }
-
-  header.bar .logo-img {
-    height: 38px;
-  }
-
   header.bar .date-chip {
     display: flex;
     margin-left: auto;
     padding: 6px 9px 6px 6px;
-  }
-
-  header.bar .date-chip-icon {
-    flex-basis: 24px;
-    width: 24px;
-    height: 24px;
   }
 
   header.bar .date-chip b {
@@ -6946,11 +6757,6 @@ header.bar .date-chip-text span {
     gap: 9px;
     padding: 0 14px;
   }
-
-  header.bar .logo-img {
-    height: 34px;
-  }
-
   header.bar .date-chip-text span {
     display: none;
   }
@@ -7285,6 +7091,285 @@ body.winners-page .win-badge {
   .faq-orb,
   .faq-dust,
   .faq-ambient::before {
+    animation: none;
+  }
+}
+
+/* ==================================================================
+   ИТЕРАЦИЯ 12: шапка, герой, бегущая строка
+   ================================================================== */
+
+/* --- Шапка: favicon + текст вместо логотипа-картинки --- */
+header.bar .logo {
+  gap: 10px;
+  line-height: 1;
+}
+
+header.bar .logo-favicon {
+  display: block;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
+}
+
+header.bar .logo-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  color: var(--ink);
+  font: 600 15px/1 var(--display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+header.bar .logo-year {
+  color: var(--gold);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+}
+
+/* --- Дата: редакционная строка вместо рамки с «27.12» --- */
+header.bar .date-chip {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 0 0 0 20px;
+  border: 0;
+  border-left: 1px solid var(--line-2);
+  background: none;
+  transition: border-color 0.25s ease;
+}
+
+header.bar .date-chip:hover {
+  border-left-color: var(--gold-3);
+  background: none;
+  transform: none;
+}
+
+.date-chip-dot {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(232, 200, 135, 0.11);
+}
+
+header.bar .date-chip b {
+  color: var(--ink);
+  font: 600 14px/1 var(--display);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+header.bar .date-chip-text {
+  gap: 4px;
+}
+
+header.bar .date-chip-text span {
+  color: var(--gold-2);
+  font: 800 7.5px/1 var(--sans);
+  letter-spacing: 0.15em;
+}
+
+header.bar .date-chip-arrow {
+  color: var(--gold);
+  font: 400 13px/1 var(--display);
+  transition: transform 0.25s ease;
+}
+
+header.bar .date-chip:hover .date-chip-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* --- Герой: крупнее, нижний край срезает ноги --- */
+.hero-art {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  align-self: center;
+  height: clamp(320px, 44vw, 600px);
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.hero-art img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  flex: 0 0 auto;
+  width: min(118%, 720px);
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: top center;
+  transform-origin: top center;
+}
+
+@media (min-width: 1181px) {
+  .hero-art {
+    top: 80px;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0;
+    height: clamp(520px, 43vw, 600px);
+  }
+
+  .hero-art img {
+    width: min(118%, 720px);
+    height: auto;
+    max-width: none;
+    max-height: none;
+  }
+
+  .lower-third {
+    position: relative;
+    z-index: 3;
+  }
+}
+
+@media (max-width: 1180px) {
+  .hero-art {
+    height: clamp(340px, 46vw, 460px);
+    min-height: 0;
+  }
+
+  .hero-art img {
+    width: min(118%, 520px);
+    height: auto;
+    max-width: none;
+    max-height: none;
+  }
+
+  /* На мобильной раскладке низ фигуры мягко уходит в фон. */
+  .hero-art::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    height: 88px;
+    content: "";
+    background: linear-gradient(180deg, transparent, #080706 82%);
+    pointer-events: none;
+  }
+}
+
+/* --- Бегущая строка: один набор, копии и точная ширина из JS --- */
+.ticker-track {
+  gap: 0;
+  animation: none;
+}
+
+.ticker-set {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding-right: 30px;
+}
+
+.ticker-set span,
+.ticker-set i {
+  margin-right: 0;
+}
+
+@keyframes tickerLoop {
+  to {
+    transform: translateX(calc(-1 * var(--ticker-distance, 0px)));
+  }
+}
+
+.ticker-track.is-running {
+  animation: tickerLoop var(--ticker-duration, 34s) linear infinite;
+}
+
+/* --- Шапка на узких экранах --- */
+@media (max-width: 900px) {
+  header.bar .date-chip {
+    margin-left: auto;
+    gap: 8px;
+    padding-left: 12px;
+  }
+
+  header.bar .date-chip-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  header.bar .logo {
+    gap: 7px;
+  }
+
+  header.bar .logo-favicon {
+    flex-basis: 24px;
+    width: 24px;
+    height: 24px;
+  }
+
+  header.bar .logo-text {
+    gap: 4px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  header.bar .logo-year {
+    display: inline;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  header.bar .date-chip {
+    padding-left: 10px;
+  }
+
+  header.bar .date-chip b {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .date-chip-dot {
+    flex-basis: 6px;
+    width: 6px;
+    height: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  header.bar .logo-favicon {
+    flex-basis: 22px;
+    width: 22px;
+    height: 22px;
+  }
+
+  header.bar .logo-text {
+    font-size: 11px;
+  }
+
+  header.bar .logo-year {
+    font-size: 8px;
+  }
+
+  header.bar .date-chip b {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-art {
+    height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track.is-running {
     animation: none;
   }
 }
