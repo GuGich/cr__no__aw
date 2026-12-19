@@ -1,52 +1,38 @@
-<header>
-    <div class="header-left">
-        <a class="brand" href="/">
-            <img src="images/CAlogo.png" alt="Creative Awards logo">
-            <span>CREATIVE AWARDS</span>
-        </a>
+<header class="bar">
+  <a class="logo" href="/index.html">
+    <span class="logo-mark">✦</span>
+    <span class="logo-text">Creative Awards</span>
+    <span class="logo-year">2026</span>
+  </a>
 
-        <nav class="top-links">
-            <a href="https://discord.gg/creative-com" target="_blank" rel="noopener">Discord</a>
-            <a href="https://t.me/creative_awards" target="_blank" rel="noopener">Telegram</a>
-            <a href="https://mineland.net" target="_blank" rel="noopener">Mineland.net</a>
-            <a href="https://ml-creative.fandom.com/ru/wiki/Creative_Awards#Creative_Awards_2026" target="_blank" rel="noopener">Вики Creative Awards ↗</a>
-        </nav>
-    </div>
+  <nav class="nav" aria-label="Основная навигация">
+    <a href="/index.html#about">О церемонии</a>
+    <a href="/index.html#hof">Зал славы</a>
+    <a href="/index.html#process">Этапы</a>
+    <a href="/winners.html">Архив</a>
+  </nav>
 
-    <div class="header-right">
-        <nav class="top-buttons">
-            <a href="nominees.html">Номинанты</a>
-            <a href="winners.html">Архив</a>
-            <a href="faq.html">Вопросы и ответы</a>
-        </nav>
+  <a class="date-chip" href="https://t.me/creative_awards" target="_blank" rel="noopener">
+    <b>27.12</b>
+    <span>18:00 МСК</span>
+  </a>
 
-        <a class="btn-vote small" href="https://t.me/creative_awards" target="_blank" rel="noopener">
-            Следить за церемонией
-        </a>
-
-        <!-- мобильная кнопка -->
-        <button class="menu-toggle" aria-label="Открыть меню">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </div>
-
-    <!-- мобильное меню -->
-    <div class="mobile-menu">
-        <button class="mobile-close" aria-label="Закрыть меню">×</button>
-
-        <a href="nominees.html">Номинанты</a>
-        <a href="winners.html">Архив</a>
-        <a href="faq.html">Вопросы и ответы</a>
-
-        <a class="btn-vote" href="https://t.me/creative_awards" target="_blank" rel="noopener">Следить за церемонией</a>
-
-        <hr>
-
-        <a href="https://discord.gg/creative-com" target="_blank" rel="noopener">Discord</a>
-        <a href="https://t.me/creative_awards" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://mineland.net" target="_blank" rel="noopener">Mineland.net</a>
-        <a href="https://ml-creative.fandom.com/ru/wiki/Creative_Awards#Creative_Awards_2026" target="_blank" rel="noopener">Вики ↗</a>
-    </div>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+    <span></span><span></span>
+  </button>
 </header>
+
+<div class="drawer" id="drawer">
+  <a href="/index.html#about">О церемонии</a>
+  <a href="/index.html#hof">Зал славы</a>
+  <a href="/index.html#process">Этапы</a>
+  <a href="/nominees.html">Номинанты</a>
+  <a href="/jury.html">Жюри</a>
+  <a href="/winners.html">Архив победителей</a>
+  <a href="/apply.html">Принять участие</a>
+  <a href="/status.html">Статус заявки</a>
+  <a href="/rules.html">Правила</a>
+  <a href="/faq.html">Вопросы и ответы</a>
+  <a href="/contact.html">Связь</a>
+  <a href="https://t.me/creative_awards" target="_blank" rel="noopener">Telegram ↗</a>
+</div>
