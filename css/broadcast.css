@@ -613,7 +613,7 @@ main[id] {
 
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(16px, 4vw, 56px);
   align-items: center;
   min-height: clamp(460px, calc(100svh - var(--head) - 190px), 720px);
@@ -7204,7 +7204,7 @@ header.bar .date-chip:hover .date-chip-arrow {
   z-index: 2;
   display: block;
   flex: 0 0 auto;
-  width: min(118%, 720px);
+  width: min(120%, 770px);
   height: auto;
   max-width: none;
   max-height: none;
@@ -7223,7 +7223,8 @@ header.bar .date-chip:hover .date-chip-arrow {
   }
 
   .hero-art img {
-    width: min(118%, 720px);
+    top: -40px;
+    width: min(120%, 770px);
     height: auto;
     max-width: none;
     max-height: none;
@@ -7242,7 +7243,8 @@ header.bar .date-chip:hover .date-chip-arrow {
   }
 
   .hero-art img {
-    width: min(118%, 520px);
+    top: -14px;
+    width: min(118.5%, 530px);
     height: auto;
     max-width: none;
     max-height: none;
