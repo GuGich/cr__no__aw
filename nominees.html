@@ -735,9 +735,9 @@ html.js-reveal [data-reveal="stagger"].is-visible > *:nth-child(n+7) { transitio
     }
 }
   </style>
-  <link rel="stylesheet" href="css/broadcast.css?v=20261220" />
+  <link rel="stylesheet" href="css/broadcast.css?v=20261221" />
 </head>
-<body>
+<body class="nominees-page">
   <div id="site-header"></div>
   <div class="ca-particles"></div>
   <div class="ca-atmosphere">
@@ -794,35 +794,10 @@ html.js-reveal [data-reveal="stagger"].is-visible > *:nth-child(n+7) { transitio
     <section class="nominee-area page-shell" data-reveal="up">
       <div class="section-heading1">
         <h2>Основные номинации</h2>
-        <p>Выбери категорию, чтобы посмотреть её номинантов</p>
+        <p id="nomineeCount">Выбери категорию, чтобы посмотреть её номинантов</p>
       </div>
-      <div class="stage1" id="nomineeStage">
-        <div class="stage-glow"></div>
-        <div class="stage-inner">
-          <div class="feature" id="feature">
-            <div class="category-kicker" id="categoryName">Игра года</div>
-            <div class="nominee-index" id="nomineeIndex">НОМИНАНТ 01 / 05</div>
-            <h2 class="nominee-title" id="nomineeTitle">Bossrush</h2>
-            <button class="nominee-command ad-command" id="nomineeCommand" type="button" data-copy="/ad bossrush" title="Нажми, чтобы скопировать команду"><span class="command-text">/ad bossrush</span><span class="copy-label">⧉</span></button>
-            <div class="slider-dots" id="sliderDots" aria-label="Выбрать номинанта"></div>
-            <div class="feature-bottom">
-              <button class="arrow-btn" id="prevBtn" aria-label="Предыдущий номинант">←</button>
-              <div class="progress-wrap">
-                <div class="progress-meta"><span>СПИСОК НОМИНАНТОВ</span><span id="progressText">01 — 05</span></div>
-                <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-              </div>
-              <button class="arrow-btn" id="nextBtn" aria-label="Следующий номинант">→</button>
-            </div>
-          </div>
-          <aside class="side-panel">
-            <div>
-              <div class="side-label">Категории</div>
-              <div class="category-list" id="categoryList"></div>
-            </div>
-            <div class="side-foot">Переключай номинации или используй стрелки. На телефоне также можно <b>листать свайпом</b>.</div>
-          </aside>
-        </div>
-      </div>
+      <div class="category-list category-tabs" id="categoryList" role="tablist" aria-label="Категории номинаций"></div>
+      <div class="nominee-grid" id="nomineeGrid" aria-live="polite"></div>
     </section>
 
     <section class="secondary page-shell">
@@ -860,11 +835,12 @@ html.js-reveal [data-reveal="stagger"].is-visible > *:nth-child(n+7) { transitio
     </section>
 
     <section class="bottom-cta page-shell" data-reveal="down">
-      <div>
+      <div class="bottom-cta-inner">
+        <div class="eyebrow">Telegram-канал</div>
         <h3>Следи за церемонией</h3>
-        <p>Новости, объявления и итоги — в Telegram-канале церемонии.</p>
+        <p>Новости, объявления и итоги — в Telegram-канале церемонии Creative Awards.</p>
+        <a class="btn-vote" href="https://t.me/creative_awards" target="_blank" rel="noopener">Следить за новостями <span aria-hidden="true">↗</span></a>
       </div>
-      <a href="https://t.me/creative_awards" target="_blank" rel="noopener">Следить за новостями ↗</a>
     </section>
   </main>
 
@@ -941,130 +917,51 @@ html.js-reveal [data-reveal="stagger"].is-visible > *:nth-child(n+7) { transitio
 
     const $ = (id) => document.getElementById(id);
     let categoryIndex = 0;
-    let nomineeIndex = 0;
-    let touchStartX = 0;
-    let touchStartY = 0;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
+    }
 
     function renderCategories() {
       $("categoryList").innerHTML = nominations.map((category, index) => `
-        <button class="category-btn ${index === categoryIndex ? "active" : ""}" data-category="${index}">
-          <span class="num">${String(index + 1).padStart(2,"0")}</span>
-          <span>${category.name}</span>
+        <button class="category-btn ${index === categoryIndex ? "active" : ""}" data-category="${index}" role="tab" aria-selected="${index === categoryIndex}">
+          <span class="num">${String(index + 1).padStart(2, "0")}</span>
+          <span>${escapeHtml(category.name)}</span>
         </button>
       `).join("");
-      $("categoryList").querySelectorAll("button").forEach(button => {
+      $("categoryList").querySelectorAll("button").forEach((button) => {
         button.addEventListener("click", () => selectCategory(Number(button.dataset.category)));
       });
     }
 
-    function renderDots() {
-      const items = nominations[categoryIndex].items;
-      $("sliderDots").innerHTML = items.map((_, index) =>
-        `<button class="dot ${index === nomineeIndex ? "active" : ""}" data-index="${index}" aria-label="Номинант ${index + 1}"></button>`
-      ).join("");
-      $("sliderDots").querySelectorAll("button").forEach(button => {
-        button.addEventListener("click", () => selectNominee(Number(button.dataset.index)));
-      });
-    }
-
-    function renderNominee(animate = true) {
+    function renderNominees() {
       const category = nominations[categoryIndex];
-      const nominee = category.items[nomineeIndex];
-      const feature = $("feature");
-      if (animate) {
-        feature.classList.remove("anim-in");
-        feature.classList.add("anim-out");
-        window.setTimeout(() => {
-          updateFeature(category, nominee, feature);
-        }, 150);
-      } else {
-        updateFeature(category, nominee, feature);
-      }
+      $("nomineeCount").textContent = `${category.name} — ${category.items.length} ${category.items.length === 1 ? "номинант" : category.items.length < 5 ? "номинанта" : "номинантов"}`;
+      $("nomineeGrid").innerHTML = category.items.map((item, index) => `
+        <article class="nominee-card">
+          <span class="nc-index">${String(index + 1).padStart(2, "0")}</span>
+          <h3 class="nc-title">${escapeHtml(item.title)}</h3>
+          ${item.command
+            ? `<button class="nc-command ad-command" type="button" data-copy="${escapeHtml(item.command)}" title="Нажми, чтобы скопировать команду"><span class="command-text">${escapeHtml(item.command)}</span><span class="copy-label" aria-hidden="true">copy</span></button>`
+            : `<span class="nc-role">Участник номинации</span>`}
+        </article>
+      `).join("");
     }
-
-function updateFeature(category, nominee, feature) {
-    $("categoryName").textContent = category.name;
-
-    $("nomineeIndex").textContent =
-        `НОМИНАНТ ${String(nomineeIndex + 1).padStart(2, "0")} / ${String(category.items.length).padStart(2, "0")}`;
-
-    $("nomineeTitle").textContent = nominee.title;
-
-    const commandButton = $("nomineeCommand");
-    const commandText = commandButton.querySelector(".command-text");
-
-    if (commandText) {
-        commandText.textContent = nominee.command || "Участник номинации";
-    } else {
-        commandButton.textContent = nominee.command || "Участник номинации";
-    }
-
-    commandButton.dataset.copy = nominee.command || "";
-    commandButton.style.display = nominee.command ? "inline-flex" : "none";
-    commandButton.disabled = !nominee.command;
-
-    $("progressText").textContent =
-        `${String(nomineeIndex + 1).padStart(2, "0")} — ${String(category.items.length).padStart(2, "0")}`;
-
-    $("progressFill").style.width =
-        `${((nomineeIndex + 1) / category.items.length) * 100}%`;
-
-    $("nomineeStage").style.setProperty(
-        "--scene-image",
-        nominee.image ? `url("${nominee.image}")` : "none"
-    );
-
-    $("nomineeStage").classList.toggle("has-image", Boolean(nominee.image));
-
-    renderDots();
-
-    if (feature) {
-        feature.classList.remove("anim-in", "anim-out");
-
-        // Принудительно завершаем сброс анимации
-        void feature.offsetWidth;
-
-        feature.classList.add("anim-in");
-    }
-}
 
     function selectCategory(index) {
       if (index < 0 || index >= nominations.length) return;
       categoryIndex = index;
-      nomineeIndex = 0;
       renderCategories();
-      renderNominee();
+      renderNominees();
+      $("nomineeGrid").classList.remove("list-in");
+      void $("nomineeGrid").offsetWidth;
+      $("nomineeGrid").classList.add("list-in");
     }
-
-    function selectNominee(index) {
-      const items = nominations[categoryIndex].items;
-      nomineeIndex = (index + items.length) % items.length;
-      renderNominee();
-    }
-
-    function step(direction) {
-      const count = nominations[categoryIndex].items.length;
-      selectNominee((nomineeIndex + direction + count) % count);
-    }
-
-    $("prevBtn").addEventListener("click", () => step(-1));
-    $("nextBtn").addEventListener("click", () => step(1));
-    $("nomineeStage").addEventListener("touchstart", event => {
-      touchStartX = event.changedTouches[0].screenX;
-      touchStartY = event.changedTouches[0].screenY;
-    }, {passive:true});
-    $("nomineeStage").addEventListener("touchend", event => {
-      const dx = event.changedTouches[0].screenX - touchStartX;
-      const dy = event.changedTouches[0].screenY - touchStartY;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.25) step(dx < 0 ? 1 : -1);
-    }, {passive:true});
-    document.addEventListener("keydown", event => {
-      if (event.key === "ArrowLeft") step(-1);
-      if (event.key === "ArrowRight") step(1);
-    });
 
     renderCategories();
-    renderNominee(false);
+    renderNominees();
 
 
 document.addEventListener("click", async (event) => {
@@ -1115,6 +1012,6 @@ document.querySelectorAll("[data-reveal]").forEach(element => {
   </script>
   <script src="components/js/components.js"></script>
 <script src="js/broadcast.js?v=20261219"></script>
-<link rel="stylesheet" href="css/broadcast.css?v=20261220" />
+<link rel="stylesheet" href="css/broadcast.css?v=20261221" />
 </body>
 </html>

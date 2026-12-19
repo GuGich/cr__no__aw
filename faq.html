@@ -36,10 +36,10 @@
   "description": "Официальный сайт Creative Awards — ежегодной премии игр Mineland Creative+."
 }
 </script>
-  <link rel="stylesheet" href="css/broadcast.css?v=20261220" />
+  <link rel="stylesheet" href="css/broadcast.css?v=20261221" />
 </head>
 
-<body>
+<body class="faq-body center-page">
   <div class="ca-loader">
     <div class="ca-loader-inner">
 
@@ -112,6 +112,7 @@
 
 <!-- ПОДАЧА ЗАЯВКИ -->
 
+<div class="faq-page">
   <section class="block" id="faq-form">
     <div class="faq-block-head">
       <div class="eyebrow">Вопросы и ответы</div>
@@ -144,6 +145,14 @@
     <a href="#site" onclick="clearFaqSearch()">Сайт</a>
   </div>
 </section>
+
+<div class="faq-search-dock" id="faqSearchDock">
+  <div class="faq-search-box faq-dock-box">
+    <img src="images/search.png" class="search-img" alt="">
+    <input type="text" class="faq-dock-input" placeholder="Поиск по вопросам..." aria-label="Поиск по вопросам">
+  </div>
+</div>
+
 <section class="block" id="faq-head">
 <h2 class="display" id="apply">Подача заявки</h2>
 
@@ -812,6 +821,7 @@
 </div>
 </div>
 </section>
+</div>
 
 <div id="site-footer"></div>
 <script src="js/script.js?v=20261218"></script>
@@ -967,14 +977,61 @@ if (text !== "") {
 
 function clearFaqSearch() {
     const search = document.getElementById("faqSearch");
+    const dockInput = document.querySelector(".faq-dock-input");
 
     if (search) {
         search.value = "";
         search.dispatchEvent(new Event("input"));
     }
+
+    if (dockInput) {
+        dockInput.value = "";
+    }
 }
 </script>
+<script>
+(function () {
+  const tools = document.querySelector(".faq-tools");
+  const dock = document.getElementById("faqSearchDock");
+  const search = document.getElementById("faqSearch");
+  if (!tools || !dock || !search) return;
+
+  const dockInput = dock.querySelector(".faq-dock-input");
+  const header = document.querySelector(".bar");
+  const page = document.querySelector(".faq-page");
+
+  function updateDock() {
+    const offset = header ? header.offsetHeight : 64;
+    const pageBottom = page ? page.getBoundingClientRect().bottom : Infinity;
+    const visible =
+      search.getBoundingClientRect().bottom < offset &&
+      pageBottom > offset + 90 &&
+      pageBottom > window.innerHeight * 0.8;
+    dock.classList.toggle("is-visible", visible);
+    dock.setAttribute("aria-hidden", visible ? "false" : "true");
+    if (visible && document.activeElement !== dockInput) {
+      dockInput.value = search.value;
+    }
+  }
+
+  dockInput.addEventListener("input", function () {
+    search.value = dockInput.value;
+    search.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+
+  search.addEventListener("input", function () {
+    if (dock.classList.contains("is-visible")) {
+      dockInput.value = search.value;
+    }
+  });
+
+  window.addEventListener("scroll", updateDock, { passive: true });
+  window.addEventListener("resize", updateDock);
+  updateDock();
+})();
+</script>
+
 <script src="js/broadcast.js?v=20261219"></script>
-<link rel="stylesheet" href="css/broadcast.css?v=20261220" />
+<link rel="stylesheet" href="css/broadcast.css?v=20261221" />
 </body>
 </html>

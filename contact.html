@@ -36,10 +36,10 @@
   "description": "Официальный сайт Creative Awards — ежегодной премии игр Mineland Creative+."
 }
 </script>
-  <link rel="stylesheet" href="css/broadcast.css?v=20261220" />
+  <link rel="stylesheet" href="css/broadcast.css?v=20261221" />
 </head>
 
-<body>
+<body class="contact-body center-page">
   <div class="ca-loader">
     <div class="ca-loader-inner">
 
@@ -74,17 +74,11 @@
             Если у вас возникли вопросы по Creative Awards, нашли ошибку на сайте или хотите сообщить важную информацию — свяжитесь со мной в Discord.
         </p>
 
-        <div class="discord-box">
-
-            <span class="discord-label">
-                Discord
-            </span>
-
-            <span class="discord-name">
-                gugich
-            </span>
-
-        </div>
+        <button class="discord-box" id="discordBox" type="button" data-copy="gugich" aria-label="Скопировать Discord-тег gugich">
+            <span class="discord-label">Discord</span>
+            <span class="discord-name">gugich <span class="copy-icon" aria-hidden="true">copy</span></span>
+            <span class="discord-hint" id="discordHint">нажми, чтобы скопировать</span>
+        </button>
 
     </div>
 
@@ -155,10 +149,54 @@
 </style>
 
 
+<script>
+(function () {
+  const box = document.getElementById("discordBox");
+  const hint = document.getElementById("discordHint");
+  if (!box) return;
+
+  function fallbackCopy(text) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (error) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  async function copyTag() {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(box.dataset.copy);
+      ok = true;
+    } catch (error) {
+      ok = fallbackCopy(box.dataset.copy);
+    }
+    if (!ok) {
+      hint.textContent = "не удалось скопировать";
+      return;
+    }
+    box.classList.add("copied");
+    hint.textContent = "скопировано";
+    window.setTimeout(function () {
+      box.classList.remove("copied");
+      hint.textContent = "нажми, чтобы скопировать";
+    }, 1600);
+  }
+
+  box.addEventListener("click", copyTag);
+})();
+</script>
+
 <div id="site-footer"></div>
 <script src="js/script.js?v=20261218"></script>
 <script src="components/js/components.js"></script>
 <script src="js/broadcast.js?v=20261219"></script>
-<link rel="stylesheet" href="css/broadcast.css?v=20261220" />
+<link rel="stylesheet" href="css/broadcast.css?v=20261221" />
 </body>
 </html>
