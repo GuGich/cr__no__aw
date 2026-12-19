@@ -37,9 +37,10 @@
   "description": "Официальный сайт Creative Awards — ежегодной премии игр Mineland Creative+."
 }
 </script>
+  <link rel="stylesheet" href="css/broadcast.css?v=20261222" />
 </head>
 
-<body>
+<body class="winners-page">
   <div class="ca-loader">
     <div class="ca-loader-inner">
 
@@ -105,11 +106,10 @@
 
 <main>
   <section class="hero-block">
-  <div class="crumbs"><a href="\">Главная</a> / Победители прошлых лет</div>
 
     <div class="center">
     <div class="eyebrow">Архив церемонии</div>
-    <h1 class="page-title">Победители прошлых лет</h1>
+    <h1 class="page-title">Победители<br>прошлых лет</h1>
     <p class="lead">
       Полный список игр, команд и разработчиков, побеждавших в номинациях Creative Awards с 2022 года.
       Выберите год, чтобы увидеть результаты конкретной церемонии.
@@ -117,21 +117,29 @@
    </div>
     <div class="stats-row">
       <div class="stat"><div class="n numeric">4</div><div class="l">Церемоний проведено</div></div>
-      <div class="stat"><div class="n numeric">51</div><div class="l">Наград вручено ( с учётом почётной награды )</div></div>
-      <div class="stat"><div class="n numeric">730.000</div><div class="l">Золота и креатив-коинов выдано в призах</div></div>
+      <div class="stat"><div class="n numeric">51</div><div class="l">Наград вручено<small>с учётом почётной награды</small></div></div>
+      <div class="stat"><div class="n numeric">730.000</div><div class="l">Золота и креатив-коинов в призах</div></div>
     </div>
+    <div class="stats-note">✦ Данные приведены на основе итогов открытого голосования и решений жюри</div>
   </section>
 <section class="past-ceremony">
 
   <div class="past-video">
 
-    <a href="https://www.youtube.com/watch?v=t5n6jkMNOKk" target="_blank">
+    <a class="past-video-link" href="https://www.youtube.com/watch?v=t5n6jkMNOKk" target="_blank" rel="noopener">
 
-      <img src="https://i.ytimg.com/vi/t5n6jkMNOKk/maxresdefault.jpg"
-     alt="Creative Awards 2025">
+      <img src="images/broadcast/ceremony-2025-cover.webp"
+     alt="Creative Awards 2025 — запись церемонии">
 
-      <div class="video-play">
+      <span class="video-shade" aria-hidden="true"></span>
+
+      <div class="video-play" aria-hidden="true">
         ▶
+      </div>
+
+      <div class="video-meta">
+        <span>Creative Awards 2025</span>
+        <strong>Запись церемонии</strong>
       </div>
 
     </a>
@@ -1079,10 +1087,6 @@
 </div>
 
 
-  <div class="legend">
-    <span>✦ Данные приведены на основе итогов открытого голосования и решений жюри</span>
-  </div>
-
 <section class="halloffame">
   <div class="eyebrow" style="margin-bottom:14px;">Зал славы</div>
   <h2 class="display" style="font-size:clamp(24px,3.2vw,34px); color:var(--gold-hi); margin:0 0 26px;">Рекордсмены церемонии</h2>
@@ -1132,6 +1136,8 @@
 
 <div id="site-footer"></div>
 <script src="js/script.js?v=20261218"></script>
-<script src="components/js/components.js"></script>
+<script src="components/js/components.js?v=20261222"></script>
+<script src="js/broadcast.js?v=20261222"></script>
+<link rel="stylesheet" href="css/broadcast.css?v=20261222" />
 </body>
 </html>

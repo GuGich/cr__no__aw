@@ -1,59 +1,34 @@
 (() => {
-    "use strict";
+  "use strict";
 
-    async function loadComponent(selector, path) {
-        const container = document.querySelector(selector);
+  const VERSION = "20261222";
 
-        if (!container) return;
+  async function loadComponent(selector, path) {
+    const container = document.querySelector(selector);
 
-        try {
-            const response = await fetch(path);
+    if (!container) return;
 
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
-            }
+    try {
+      const response = await fetch(`${path}?v=${VERSION}`);
 
-            container.innerHTML = await response.text();
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
 
-        } catch (error) {
-            console.error(`Component loading error (${path}):`, error);
-        }
+      container.innerHTML = await response.text();
+    } catch (error) {
+      console.error(`Component loading error (${path}):`, error);
     }
+  }
 
-    function initMobileMenu() {
-        const header = document.querySelector("#site-header");
+  async function init() {
+    await Promise.all([
+      loadComponent("#site-header", "/components/header.html"),
+      loadComponent("#site-footer", "/components/footer.html"),
+    ]);
 
-        if (!header) return;
+    document.dispatchEvent(new CustomEvent("components:ready"));
+  }
 
-        const menu = header.querySelector(".mobile-menu");
-        const openButton = header.querySelector(".menu-toggle");
-        const closeButton = header.querySelector(".mobile-close");
-
-        if (!menu || !openButton) return;
-
-        openButton.addEventListener("click", () => {
-            menu.classList.add("active");
-        });
-
-        closeButton?.addEventListener("click", () => {
-            menu.classList.remove("active");
-        });
-
-        menu.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", () => {
-                menu.classList.remove("active");
-            });
-        });
-    }
-
-    async function init() {
-        await Promise.all([
-            loadComponent("#site-header", "components/header.html"),
-            loadComponent("#site-footer", "components/footer.html")
-        ]);
-
-        initMobileMenu();
-    }
-
-    document.addEventListener("DOMContentLoaded", init);
+  document.addEventListener("DOMContentLoaded", init);
 })();
