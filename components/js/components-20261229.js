@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "20261229";
+  const VERSION = "20261230";
 
   async function loadComponent(selector, path) {
     const container = document.querySelector(selector);
@@ -26,7 +26,14 @@
 
     if (!pop) return;
 
-    const seenKey = "ca-utility-pop-seen";
+    const seenKey = "ca-utility-pop-seen-v2";
+
+    try {
+      sessionStorage.removeItem("ca-utility-pop-seen");
+    } catch (error) {
+      /* без сохранения */
+    }
+
     let seen = false;
 
     try {
@@ -44,8 +51,6 @@
       "(prefers-reduced-motion: reduce)",
     ).matches;
     const narrow = window.matchMedia("(max-width: 640px)").matches;
-
-    if (narrow && !force) return;
 
     pop.classList.add(Math.random() < 0.5 ? "is-left" : "is-right");
     pop.style.setProperty(
@@ -74,19 +79,21 @@
     };
 
     const show = () => {
-      try {
-        sessionStorage.setItem(seenKey, "1");
-      } catch (error) {
-        /* без сохранения */
+      if (!force) {
+        try {
+          sessionStorage.setItem(seenKey, "1");
+        } catch (error) {
+          /* без сохранения */
+        }
       }
 
       pop.hidden = false;
       void pop.offsetWidth;
       window.requestAnimationFrame(() => pop.classList.add("is-in"));
-      armHide(10000 + Math.random() * 4000);
+      armHide(9000 + Math.random() * 4000);
     };
 
-    window.setTimeout(show, force ? 500 : 3000 + Math.random() * 6000);
+    window.setTimeout(show, force ? 500 : 1500 + Math.random() * 3000);
 
     pop.querySelector("[data-utility-close]")?.addEventListener("click", hide);
     pop.addEventListener("mouseenter", () => window.clearTimeout(hideTimer));
