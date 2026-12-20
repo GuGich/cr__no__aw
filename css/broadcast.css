@@ -7380,10 +7380,10 @@ header.bar .date-chip:hover .date-chip-arrow {
    Всплывающая реклама сбоку
    ------------------------------------------------------------------ */
 
-.partner-pop {
+.utility-pop {
   position: fixed;
   z-index: 80;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + var(--partner-bottom, 18px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + var(--utility-bottom, 18px));
   width: clamp(144px, 14vw, 178px);
   border: 1px solid var(--gold-3);
   background: #080706;
@@ -7395,24 +7395,24 @@ header.bar .date-chip:hover .date-chip-arrow {
     transform 0.4s ease;
 }
 
-.partner-pop[hidden] {
+.utility-pop[hidden] {
   display: none;
 }
 
-.partner-pop.is-left {
+.utility-pop.is-left {
   left: clamp(10px, 2.2vw, 28px);
 }
 
-.partner-pop.is-right {
+.utility-pop.is-right {
   right: clamp(10px, 2.2vw, 28px);
 }
 
-.partner-pop.is-in {
+.utility-pop.is-in {
   opacity: 1;
   transform: none;
 }
 
-.partner-pop-bar {
+.utility-pop-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -7421,14 +7421,14 @@ header.bar .date-chip:hover .date-chip-arrow {
   border-bottom: 1px solid var(--line-2);
 }
 
-.partner-pop-bar > span {
+.utility-pop-bar > span {
   color: var(--gold-2);
   font: 600 8px/1 var(--sans);
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
-.partner-pop-close {
+.utility-pop-close {
   display: grid;
   place-items: center;
   width: 20px;
@@ -7441,30 +7441,30 @@ header.bar .date-chip:hover .date-chip-arrow {
   cursor: pointer;
 }
 
-.partner-pop-close:hover {
+.utility-pop-close:hover {
   border-color: var(--gold-3);
   color: var(--gold);
 }
 
-.partner-pop-link {
+.utility-pop-link {
   display: block;
   background: #0b0908;
 }
 
-.partner-pop img {
+.utility-pop img {
   display: block;
   width: 100%;
   height: auto;
 }
 
 @media (max-width: 640px) {
-  .partner-pop {
+  .utility-pop {
     width: 132px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .partner-pop {
+  .utility-pop {
     transform: none;
     transition: none;
   }

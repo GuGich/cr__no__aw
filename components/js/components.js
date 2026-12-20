@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "20261228";
+  const VERSION = "20261229";
 
   async function loadComponent(selector, path) {
     const container = document.querySelector(selector);
@@ -21,12 +21,12 @@
     }
   }
 
-  function startPartner() {
-    const pop = document.getElementById("partnerPop");
+  function startUtility() {
+    const pop = document.getElementById("utilityPop");
 
     if (!pop) return;
 
-    const seenKey = "ca-partner-pop-seen";
+    const seenKey = "ca-utility-pop-seen";
     let seen = false;
 
     try {
@@ -35,7 +35,8 @@
       /* приватный режим — показываем без сохранения */
     }
 
-    const force = new URLSearchParams(window.location.search).has("partner");
+    const params = new URLSearchParams(window.location.search);
+    const force = params.has("partner") || params.has("utility");
 
     if (seen && !force) return;
 
@@ -48,7 +49,7 @@
 
     pop.classList.add(Math.random() < 0.5 ? "is-left" : "is-right");
     pop.style.setProperty(
-      "--partner-bottom",
+      "--utility-bottom",
       `${Math.round(narrow ? 16 : 72 + Math.random() * 54)}px`,
     );
 
@@ -82,12 +83,12 @@
       pop.hidden = false;
       void pop.offsetWidth;
       window.requestAnimationFrame(() => pop.classList.add("is-in"));
-      armHide(11000 + Math.random() * 4000);
+      armHide(10000 + Math.random() * 4000);
     };
 
-    window.setTimeout(show, force ? 500 : 8000 + Math.random() * 18000);
+    window.setTimeout(show, force ? 500 : 3000 + Math.random() * 6000);
 
-    pop.querySelector("[data-partner-close]")?.addEventListener("click", hide);
+    pop.querySelector("[data-utility-close]")?.addEventListener("click", hide);
     pop.addEventListener("mouseenter", () => window.clearTimeout(hideTimer));
     pop.addEventListener("mouseleave", () => armHide(5000));
     pop.addEventListener("focusin", () => window.clearTimeout(hideTimer));
@@ -101,10 +102,10 @@
     ]);
 
     const adHost = document.createElement("div");
-    adHost.id = "partner-ad";
+    adHost.id = "utility-slot";
     document.body.appendChild(adHost);
-    await loadComponent("#partner-ad", "/components/partner.html");
-    startPartner();
+    await loadComponent("#utility-slot", "/components/utility.html");
+    startUtility();
 
     document.dispatchEvent(new CustomEvent("components:ready"));
   }
