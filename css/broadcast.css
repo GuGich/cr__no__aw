@@ -7377,91 +7377,95 @@ header.bar .date-chip:hover .date-chip-arrow {
 }
 
 /* ------------------------------------------------------------------
-   Партнёрский блок (архив)
+   Всплывающая реклама сбоку
    ------------------------------------------------------------------ */
 
-.partner {
-  padding: clamp(54px, 7vw, 96px) 0;
-  border-top: 1px solid var(--line-2);
-  border-bottom: 1px solid var(--line-2);
-  background:
-    radial-gradient(
-      620px 320px at 82% 50%,
-      rgba(232, 200, 135, 0.07),
-      transparent 70%
-    ),
-    #080706;
-}
-
-.partner-wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(28px, 6vw, 80px);
-}
-
-.partner-copy {
-  max-width: 54ch;
-}
-
-.partner h2 {
-  margin: 14px 0 16px;
-  font: 500 clamp(32px, 4.4vw, 58px) / 1 var(--display);
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-}
-
-.partner p {
-  margin: 0;
-  color: var(--muted);
-  font-size: clamp(14px, 1.05vw, 16px);
-  line-height: 1.75;
-}
-
-.partner .btn {
-  margin-top: 24px;
-}
-
-.partner-note {
-  display: block;
-  margin-top: 14px;
-  color: var(--muted-2);
-  font: 600 9.5px/1.4 var(--sans);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.partner-card {
-  display: block;
-  width: clamp(190px, 21vw, 280px);
-  padding: 9px;
+.partner-pop {
+  position: fixed;
+  z-index: 80;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + var(--partner-bottom, 18px));
+  width: clamp(144px, 14vw, 178px);
   border: 1px solid var(--gold-3);
-  background: #0b0908;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  background: #080706;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: translateY(18px);
   transition:
-    transform 0.25s ease,
-    border-color 0.25s ease;
+    opacity 0.4s ease,
+    transform 0.4s ease;
 }
 
-.partner-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--gold);
+.partner-pop[hidden] {
+  display: none;
 }
 
-.partner-card img {
+.partner-pop.is-left {
+  left: clamp(10px, 2.2vw, 28px);
+}
+
+.partner-pop.is-right {
+  right: clamp(10px, 2.2vw, 28px);
+}
+
+.partner-pop.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.partner-pop-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 6px 6px 9px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.partner-pop-bar > span {
+  color: var(--gold-2);
+  font: 600 8px/1 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.partner-pop-close {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: 400 16px/1 var(--sans);
+  cursor: pointer;
+}
+
+.partner-pop-close:hover {
+  border-color: var(--gold-3);
+  color: var(--gold);
+}
+
+.partner-pop-link {
+  display: block;
+  background: #0b0908;
+}
+
+.partner-pop img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-@media (max-width: 720px) {
-  .partner-wrap {
-    grid-template-columns: 1fr;
-    gap: 28px;
+@media (max-width: 640px) {
+  .partner-pop {
+    width: 132px;
   }
+}
 
-  .partner-card {
-    justify-self: start;
-    width: min(100%, 240px);
+@media (prefers-reduced-motion: reduce) {
+  .partner-pop {
+    transform: none;
+    transition: none;
   }
 }
