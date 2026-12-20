@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "20261230";
+  const VERSION = "20261231";
 
   async function loadComponent(selector, path) {
     const container = document.querySelector(selector);
@@ -26,18 +26,12 @@
 
     if (!pop) return;
 
-    const seenKey = "ca-utility-pop-seen-v2";
+    const lastKey = "ca-utility-pop-last";
+    const cooldown = 2 * 60 * 1000;
+    let lastShown = 0;
 
     try {
-      sessionStorage.removeItem("ca-utility-pop-seen");
-    } catch (error) {
-      /* без сохранения */
-    }
-
-    let seen = false;
-
-    try {
-      seen = sessionStorage.getItem(seenKey) === "1";
+      lastShown = Number(localStorage.getItem(lastKey)) || 0;
     } catch (error) {
       /* приватный режим — показываем без сохранения */
     }
@@ -45,7 +39,7 @@
     const params = new URLSearchParams(window.location.search);
     const force = params.has("partner") || params.has("utility");
 
-    if (seen && !force) return;
+    if (!force && Date.now() - lastShown < cooldown) return;
 
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -81,7 +75,7 @@
     const show = () => {
       if (!force) {
         try {
-          sessionStorage.setItem(seenKey, "1");
+          localStorage.setItem(lastKey, String(Date.now()));
         } catch (error) {
           /* без сохранения */
         }
