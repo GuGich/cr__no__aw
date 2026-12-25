@@ -941,6 +941,9 @@ html.js-reveal [data-reveal="stagger"].is-visible > *:nth-child(n+7) { transitio
       $("nomineeCount").textContent = `${category.name} — ${category.items.length} ${category.items.length === 1 ? "номинант" : category.items.length < 5 ? "номинанта" : "номинантов"}`;
       $("nomineeGrid").innerHTML = category.items.map((item, index) => `
         <article class="nominee-card">
+          ${item.image
+            ? `<div class="nc-media" data-initial="${escapeHtml(item.title.trim().charAt(0).toUpperCase())}"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="this.remove();this.parentNode.classList.add('is-missing')"></div>`
+            : ``}
           <span class="nc-index">${String(index + 1).padStart(2, "0")}</span>
           <h3 class="nc-title">${escapeHtml(item.title)}</h3>
           ${item.command
