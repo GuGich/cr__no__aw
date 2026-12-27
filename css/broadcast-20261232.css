@@ -7415,3 +7415,272 @@ header.bar .date-chip:hover .date-chip-arrow {
     animation: none;
   }
 }
+
+
+/* ==================================================================
+   ПОСЛЕЦЕРЕМОНИАЛЬНЫЕ ПРАВКИ: БЛАГОДАРНОСТЬ И АРХИВ
+   ================================================================== */
+
+/* Центрированный блок «Спасибо» с лёгким световым эффектом. */
+.thanks {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(76px, 10vw, 132px) 0;
+  border-bottom: 1px solid var(--line-2);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(184, 147, 79, 0.12), transparent 58%),
+    linear-gradient(180deg, #0b0906, #070605);
+}
+
+.thanks::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  background-image: radial-gradient(circle, rgba(232, 200, 135, 0.55) 0 1px, transparent 1.5px);
+  background-size: 90px 90px;
+  opacity: 0.12;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000, transparent 72%);
+  pointer-events: none;
+}
+
+.thanks-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: min(760px, 90vw);
+  height: min(430px, 60vw);
+  background: radial-gradient(ellipse, rgba(232, 200, 135, 0.22), rgba(184, 147, 79, 0.07) 42%, transparent 70%);
+  filter: blur(28px);
+  opacity: 0.55;
+  transform: translate(-50%, -50%);
+  animation: thanksGlow 5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.thanks-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.thanks .section-tag {
+  justify-content: center;
+}
+
+.thanks h2 {
+  max-width: none;
+  margin: 18px auto 20px;
+  color: var(--ink);
+  font: 500 clamp(34px, 5vw, 64px) / 1.05 var(--display);
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.thanks .lead {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+  font-size: clamp(14px, 1.5vw, 17px);
+  line-height: 1.8;
+}
+
+.thanks .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.thanks-spark {
+  position: absolute;
+  z-index: 1;
+  color: var(--gold-hi);
+  font-size: 18px;
+  text-shadow: 0 0 18px rgba(232, 200, 135, 0.65);
+  opacity: 0.45;
+  animation: thanksSpark 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.thanks-spark-1 { top: 22%; left: 12%; animation-delay: -1s; }
+.thanks-spark-2 { top: 30%; right: 14%; animation-delay: -2.4s; }
+.thanks-spark-3 { bottom: 24%; left: 20%; animation-delay: -3.1s; }
+.thanks-spark-4 { right: 20%; bottom: 18%; animation-delay: -0.6s; }
+
+/* Nicknames are case-sensitive: do not uppercase them in the captions. */
+.hof-figure figcaption span {
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+@keyframes thanksGlow {
+  from { opacity: 0.3; transform: translate(-50%, -50%) scale(0.9); }
+  to { opacity: 0.65; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+@keyframes thanksSpark {
+  0%, 100% { opacity: 0.2; transform: translateY(8px) rotate(0deg) scale(0.8); }
+  50% { opacity: 0.9; transform: translateY(-12px) rotate(45deg) scale(1.15); }
+}
+
+/* Архив: одна аккуратная сетка вместо «съехавших» блочных ячеек. */
+body.winners-page .year-panel-wrap {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--max);
+  margin-right: auto;
+  margin-left: auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+body.winners-page .win-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+body.winners-page .win-table th,
+body.winners-page .win-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+body.winners-page .win-table th:first-child,
+body.winners-page .win-table td:first-child {
+  width: 58%;
+}
+
+body.winners-page .win-table th:last-child,
+body.winners-page .win-table td:last-child {
+  width: 42%;
+}
+
+body.winners-page .year-recording {
+  margin: 0;
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+}
+
+body.winners-page .year-recording a {
+  color: var(--gold);
+  font: 600 10px/1.4 var(--display);
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+body.winners-page .year-recording a:hover {
+  color: var(--gold-hi);
+}
+
+/* На телефоне сохраняем настоящую таблицу: две колонки, без блоков. */
+@media (max-width: 800px) {
+  body.winners-page .win-table {
+    display: table !important;
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse;
+  }
+
+  body.winners-page .win-table thead {
+    display: table-header-group !important;
+  }
+
+  body.winners-page .win-table tbody {
+    display: table-row-group !important;
+  }
+
+  body.winners-page .win-table tr {
+    display: table-row !important;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  body.winners-page .win-table th,
+  body.winners-page .win-table td {
+    display: table-cell !important;
+    width: auto !important;
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--line-2);
+  }
+
+  body.winners-page .win-table th:first-child,
+  body.winners-page .win-table td:first-child {
+    width: 58% !important;
+  }
+
+  body.winners-page .win-table th:last-child,
+  body.winners-page .win-table td:last-child {
+    width: 42% !important;
+  }
+
+  body.winners-page .win-table td.cat-cell::before,
+  body.winners-page .win-table td.win-cell::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  body.winners-page .win-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  body.winners-page .cat-name {
+    font-size: clamp(11px, 3.1vw, 14px);
+    line-height: 1.25;
+  }
+
+  body.winners-page .win-name {
+    font-size: clamp(12px, 3.4vw, 15px);
+    line-height: 1.25;
+  }
+
+  body.winners-page .win-badge {
+    display: block;
+    width: max-content;
+    margin: 6px 0 0;
+    padding: 3px 5px;
+    font-size: 6.5px;
+  }
+
+  body.winners-page .win-authors {
+    font-size: 9px;
+    overflow-wrap: anywhere;
+  }
+
+  body.winners-page .year-recording {
+    padding: 14px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  body.winners-page .win-table th,
+  body.winners-page .win-table td {
+    padding: 12px 8px;
+  }
+
+  body.winners-page .win-table th:first-child,
+  body.winners-page .win-table td:first-child {
+    width: 56% !important;
+  }
+
+  body.winners-page .win-table th:last-child,
+  body.winners-page .win-table td:last-child {
+    width: 44% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thanks-glow,
+  .thanks-spark {
+    animation: none;
+  }
+}

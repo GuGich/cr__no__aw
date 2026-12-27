@@ -1,6 +1,6 @@
 // ==================================================================
 //  Creative Awards 2026 — Broadcast
-//  Общий слой сайта: шапка, меню, видео, таймер, появление секций.
+//  Общий слой сайта: шапка, меню, видео и появление секций.
 // ==================================================================
 
 (function () {
@@ -142,37 +142,6 @@
     }
   }
 
-  function initCountdown() {
-    var cdDays = document.getElementById("cd-days");
-    var cdHours = document.getElementById("cd-hours");
-    var cdMins = document.getElementById("cd-mins");
-    var cdSecs = document.getElementById("cd-secs");
-
-    if (!cdDays || !cdHours || !cdMins || !cdSecs) return;
-
-    var target = new Date("2026-12-27T18:00:00+03:00");
-
-    var pad = function (n) {
-      return String(n).padStart(2, "0");
-    };
-
-    var tick = function () {
-      var left = target.getTime() - Date.now();
-
-      if (left < 0) left = 0;
-
-      var sec = Math.floor(left / 1000);
-
-      cdDays.textContent = pad(Math.floor(sec / 86400));
-      cdHours.textContent = pad(Math.floor((sec % 86400) / 3600));
-      cdMins.textContent = pad(Math.floor((sec % 3600) / 60));
-      cdSecs.textContent = pad(sec % 60);
-    };
-
-    tick();
-    setInterval(tick, 1000);
-  }
-
   function initTicker() {
     var track = document.querySelector("[data-ticker]");
     var set = track && track.querySelector(".ticker-set");
@@ -254,7 +223,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     initHeader();
     initVideo();
-    initCountdown();
     initTicker();
     initReveal();
   });
