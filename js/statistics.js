@@ -916,7 +916,92 @@
       "text": "Deathrun (/ad deathrun1, от Rote7asd)"
     }
   ],
+  /* ==================================================================
+     Аргументация жюри — одна запись на члена жюри для всей номинации.
+     ------------------------------------------------------------------
+     Формат:
+       "Название номинации": {
+         "Имя члена жюри": "Текст аргументации",
+         ...
+       }
+
+     - Номинация должна называться точно так же, как в STATS.categories.
+     - Имя члена жюри должно совпадать с одним из "juryMemberNames".
+     - Пустая строка "" означает «аргументация не заполнена»: на странице
+       такая карточка показывается с пометкой «Аргументация не заполнена».
+     - Текст выводится как есть, переносы строк сохраняются.
+     ================================================================== */
   "juryRationales": {
+    "Лучшая поддерживаемая игра": {
+      "Gordeev_Anatoly": "",
+      "Weyfe": "",
+      "Mee8YT": "",
+      "SonyaFF": "",
+      "JimmyGoose": "",
+      "Rosie_Rush": ""
+    },
+    "Лучший геймплей": {
+      "Gordeev_Anatoly": "",
+      "Weyfe": "",
+      "Mee8YT": "",
+      "SonyaFF": "",
+      "JimmyGoose": "",
+      "Rosie_Rush": ""
+    },
+    "Лучший билд / визуальное оформление": {
+      "Gordeev_Anatoly": "",
+      "Weyfe": "",
+      "Mee8YT": "",
+      "SonyaFF": "",
+      "JimmyGoose": "",
+      "Rosie_Rush": ""
+    },
+    "Лучшая аркада / мини-игра": {
+      "Gordeev_Anatoly": "",
+      "Weyfe": "",
+      "Mee8YT": "",
+      "SonyaFF": "",
+      "JimmyGoose": "",
+      "Rosie_Rush": ""
+    },
+    "Лучший симулятор / стратегия": {
+      "Gordeev_Anatoly": "",
+      "Weyfe": "",
+      "Mee8YT": "",
+      "SonyaFF": "",
+      "JimmyGoose": "",
+      "Rosie_Rush": ""
+    },
+    "Лучший экшен / PvP": {
+      "Gordeev_Anatoly": "",
+      "Weyfe": "",
+      "Mee8YT": "",
+      "SonyaFF": "",
+      "JimmyGoose": "",
+      "Rosie_Rush": ""
+    },
+    "Лучший разработчик / команда": {
+      "Gordeev_Anatoly": "",
+      "Weyfe": "",
+      "Mee8YT": "",
+      "SonyaFF": "",
+      "JimmyGoose": "",
+      "Rosie_Rush": ""
+    },
+    "Игра года": {
+      "Gordeev_Anatoly": "",
+      "Weyfe": "",
+      "Mee8YT": "",
+      "SonyaFF": "",
+      "JimmyGoose": "",
+      "Rosie_Rush": ""
+    }
+  },
+  /* Черновик: прежние аргументации по конкретным играм (ключ
+     «член жюри|номинация|игра»). Страницей не используются — оставлены
+     как источник текста для заполнения шаблона выше. Можно удалить,
+     когда шаблон будет заполнен. */
+  "juryRationaleDrafts": {
     "Gordeev_Anatoly|Лучшая поддерживаемая игра|Bossrush": "Bossrush постоянные обновления и онлайн",
     "Gordeev_Anatoly|Лучшая поддерживаемая игра|Faction KitPvP": "Faction KitPvP огромное количество обновлений за год и периодический онлайн, какая-никакая другая активность самых активных игроков (тир-лист, предложения)",
     "Weyfe|Лучшая поддерживаемая игра|Bossrush": "Много крупных обновлений, активная поддержка режима. По содержанию обновления содержат достаточно крупного контента.",
@@ -1227,196 +1312,68 @@
   function selectCategory(index) {
     const items = categoryItems();
     if (!items[index]) return;
-    hideJuryTooltip();
     activeCategory = index;
     renderCategoryTabs();
     renderCategoryContent();
   }
 
-  function juryRationaleKey(category, nomineeName, member) {
-    return [member, category.title, nomineeName].join("|");
-  }
-
   function juryDetails(nominee, category) {
     const places = nominee.juryPlaces || [];
+    if (!places.length) return "";
     return (
       '<div class="jury-place-heading"><span>Места жюри</span></div>' +
-      '<div class="jury-place-grid" aria-label="Места жюри">' +
+      '<div class="jury-place-grid" aria-label="Места жюри по номинации ' + escapeHtml(category.title) + '">' +
         STATS.juryMemberNames.map((member, index) => {
           const place = places[index];
-          const key = juryRationaleKey(category, nominee.name, member);
-          const hasRationale = Boolean(STATS.juryRationales && STATS.juryRationales[key]);
           const placeLabel = place == null ? "—" : place + " место";
-          const label = member + ", " + nominee.name + ", " + placeLabel +
-            (hasRationale ? ". Показать аргументацию" : ". Пояснение не заполнено");
-          const content =
-            '<span class="jury-place-member">' + escapeHtml(member) + "</span>" +
-            '<span class="jury-place-value">' + escapeHtml(placeLabel) + "</span>";
-          const attributes =
-            ' class="jury-place-cell' + (hasRationale ? "" : " is-missing") + '"' +
-            ' data-jury-member="' + escapeHtml(member) + '"' +
-            ' data-category-title="' + escapeHtml(category.title) + '"' +
-            ' data-nominee="' + escapeHtml(nominee.name) + '"' +
-            ' data-place="' + escapeHtml(placeLabel) + '"' +
-            ' aria-label="' + escapeHtml(label) + '"';
-          if (!hasRationale) {
-            return "<span" + attributes + ">" + content + "</span>";
-          }
           return (
-            '<button type="button"' + attributes +
-              ' aria-controls="juryRationaleTooltip" aria-expanded="false">' +
-              content +
-            "</button>"
+            '<span class="jury-place-cell">' +
+              '<span class="jury-place-member">' + escapeHtml(member) + "</span>" +
+              '<span class="jury-place-value">' + escapeHtml(placeLabel) + "</span>" +
+            "</span>"
           );
         }).join("") +
       "</div>"
     );
   }
 
-  let juryTooltipTimer = null;
-  let juryTooltipAnchor = null;
-  let juryTooltipPinned = false;
-
-  function ensureJuryTooltip() {
-    let tooltip = $("#juryRationaleTooltip");
-    if (tooltip) return tooltip;
-
-    tooltip = document.createElement("div");
-    tooltip.id = "juryRationaleTooltip";
-    tooltip.className = "jury-rationale-tooltip";
-    tooltip.setAttribute("role", "tooltip");
-    tooltip.setAttribute("aria-hidden", "true");
-    tooltip.hidden = true;
-    document.body.appendChild(tooltip);
-    tooltip.addEventListener("mouseenter", () => window.clearTimeout(juryTooltipTimer));
-    tooltip.addEventListener("mouseleave", () => scheduleJuryTooltipHide());
-    return tooltip;
+  function juryRationaleFor(category, member) {
+    const byCategory = STATS.juryRationales && STATS.juryRationales[category.title];
+    const text = byCategory && byCategory[member];
+    return typeof text === "string" ? text.trim() : "";
   }
 
-  function positionJuryTooltip(tooltip, anchor) {
-    const margin = 12;
-    const anchorRect = anchor.getBoundingClientRect();
-    const width = Math.max(180, Math.min(440, window.innerWidth - margin * 2));
-    tooltip.style.width = width + "px";
-    tooltip.style.maxHeight = Math.max(180, window.innerHeight - margin * 2) + "px";
-    tooltip.style.left = margin + "px";
-    tooltip.style.top = margin + "px";
+  function renderJuryRationales(category) {
+    const hasAny = STATS.juryMemberNames.some((member) => juryRationaleFor(category, member));
+    if (!hasAny) return "";
 
-    const tooltipRect = tooltip.getBoundingClientRect();
-    const left = Math.max(
-      margin,
-      Math.min(anchorRect.left, window.innerWidth - tooltipRect.width - margin)
+    const cards = STATS.juryMemberNames.map((member) => {
+      const text = juryRationaleFor(category, member);
+      const body = text
+        ? '<p class="jury-rationale-text">' + escapeHtml(text) + "</p>"
+        : '<p class="jury-rationale-text is-empty">Аргументация не заполнена</p>';
+      return (
+        '<article class="jury-rationale-card">' +
+          '<header class="jury-rationale-head">' +
+            "<h5>" + escapeHtml(member) + "</h5>" +
+          "</header>" +
+          body +
+        "</article>"
+      );
+    }).join("");
+
+    return (
+      '<section class="jury-rationales" aria-label="Аргументация жюри по номинации ' + escapeHtml(category.title) + '">' +
+        '<div class="jury-rationales-head">' +
+          "<div>" +
+            '<p class="category-kicker">Аргументация жюри</p>' +
+            "<h4>Почему так расставлены места</h4>" +
+          "</div>" +
+          '<p class="jury-rationales-note">Одна общая аргументация на номинацию от каждого члена жюри. Места по номинации — в таблице выше.</p>' +
+        "</div>" +
+        '<div class="jury-rationales-grid">' + cards + "</div>" +
+      "</section>"
     );
-    let top = anchorRect.top - tooltipRect.height - 10;
-    if (top < margin) top = anchorRect.bottom + 10;
-    if (top + tooltipRect.height > window.innerHeight - margin) {
-      top = Math.max(margin, window.innerHeight - tooltipRect.height - margin);
-    }
-    tooltip.style.left = left + "px";
-    tooltip.style.top = top + "px";
-  }
-
-  function resetJuryTooltipState() {
-    document.querySelectorAll("button.jury-place-cell.is-active, button.jury-place-cell[aria-expanded='true']").forEach((cell) => {
-      cell.classList.remove("is-active");
-      cell.setAttribute("aria-expanded", "false");
-    });
-  }
-
-  function showJuryTooltip(button, pinned) {
-    if (button.disabled || button.classList.contains("is-missing")) return;
-    resetJuryTooltipState();
-    const tooltip = ensureJuryTooltip();
-    const member = button.dataset.juryMember || "";
-    const category = button.dataset.categoryTitle || "";
-    const nominee = button.dataset.nominee || "";
-    const place = button.dataset.place || "—";
-    const key = [member, category, nominee].join("|");
-    const rationale = STATS.juryRationales && STATS.juryRationales[key];
-
-    window.clearTimeout(juryTooltipTimer);
-    juryTooltipAnchor = button;
-    juryTooltipPinned = Boolean(pinned);
-    tooltip.innerHTML =
-      '<div class="jury-tooltip-head">' +
-        '<span class="jury-tooltip-kicker">Аргументация жюри</span>' +
-        "<strong>" + escapeHtml(member) + "</strong>" +
-        '<span class="jury-tooltip-context">' + escapeHtml(category) + " · " + escapeHtml(nominee) + "</span>" +
-        '<span class="jury-tooltip-place">' + escapeHtml(place) + "</span>" +
-      "</div>" +
-      '<div class="jury-tooltip-body' + (rationale ? "" : " is-missing") + '">' +
-        escapeHtml(rationale || "") +
-      "</div>" +
-      '<p class="jury-tooltip-note">Пояснение к месту. Пустые поля остаются без изменения.</p>';
-    tooltip.hidden = false;
-    tooltip.setAttribute("aria-hidden", "false");
-    tooltip.style.visibility = "hidden";
-    button.classList.add("is-active");
-    button.setAttribute("aria-expanded", "true");
-    positionJuryTooltip(tooltip, button);
-    tooltip.style.visibility = "";
-  }
-
-  function hideJuryTooltip() {
-    window.clearTimeout(juryTooltipTimer);
-    const tooltip = $("#juryRationaleTooltip");
-    if (tooltip) {
-      tooltip.hidden = true;
-      tooltip.setAttribute("aria-hidden", "true");
-    }
-    resetJuryTooltipState();
-    juryTooltipAnchor = null;
-    juryTooltipPinned = false;
-  }
-
-  function scheduleJuryTooltipHide() {
-    if (juryTooltipPinned) return;
-    window.clearTimeout(juryTooltipTimer);
-    juryTooltipTimer = window.setTimeout(hideJuryTooltip, 140);
-  }
-
-  function bindJuryTooltipEvents() {
-    document.addEventListener("mouseover", (event) => {
-      const button = event.target.closest && event.target.closest("button.jury-place-cell");
-      if (!button || (event.relatedTarget && button.contains(event.relatedTarget))) return;
-      showJuryTooltip(button, false);
-    });
-    document.addEventListener("mouseout", (event) => {
-      const button = event.target.closest && event.target.closest("button.jury-place-cell");
-      if (!button) return;
-      const tooltip = $("#juryRationaleTooltip");
-      if (event.relatedTarget && (button.contains(event.relatedTarget) || (tooltip && tooltip.contains(event.relatedTarget)))) return;
-      scheduleJuryTooltipHide();
-    });
-    document.addEventListener("focusin", (event) => {
-      const button = event.target.closest && event.target.closest("button.jury-place-cell");
-      if (button) showJuryTooltip(button, false);
-    });
-    document.addEventListener("focusout", (event) => {
-      const button = event.target.closest && event.target.closest("button.jury-place-cell");
-      if (!button) return;
-      const tooltip = $("#juryRationaleTooltip");
-      if (event.relatedTarget && tooltip && tooltip.contains(event.relatedTarget)) return;
-      scheduleJuryTooltipHide();
-    });
-    document.addEventListener("click", (event) => {
-      const button = event.target.closest && event.target.closest("button.jury-place-cell");
-      if (button) {
-        event.preventDefault();
-        if (juryTooltipPinned && juryTooltipAnchor === button) hideJuryTooltip();
-        else showJuryTooltip(button, true);
-        return;
-      }
-      const tooltip = $("#juryRationaleTooltip");
-      if (juryTooltipAnchor && (!tooltip || !tooltip.contains(event.target))) hideJuryTooltip();
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && juryTooltipAnchor) {
-        // Keep focus on the trigger; refocusing it would immediately reopen the tooltip.
-        hideJuryTooltip();
-      }
-    });
-    window.addEventListener("resize", hideJuryTooltip);
   }
 
   function renderPlayerOnly(container, category) {
@@ -1530,6 +1487,7 @@
           rows.map((nominee) => renderResultRow(nominee, category)).join("") +
         "</div>" +
         '<footer class="category-formula">' + escapeHtml(formula) + ". Очки жюри рассчитаны из мест шести членов жюри.</footer>" +
+        renderJuryRationales(category) +
       "</article>";
   }
 
@@ -1695,8 +1653,6 @@
   function init() {
     if (initialized) return;
     initialized = true;
-    bindJuryTooltipEvents();
-    ensureJuryTooltip();
 
     const updated = $("#statUpdated");
     if (updated) updated.textContent = STATS.updated;
