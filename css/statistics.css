@@ -802,14 +802,14 @@
 .jury-rationales-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px 18px;
+  gap: 6px 18px;
   margin-bottom: 13px;
 }
 
 .jury-rationales-head h4 {
-  margin: 4px 0 0;
+  margin: 0;
   color: var(--ink);
   font-family: var(--serif);
   font-size: clamp(20px, 2.4vw, 26px);
@@ -827,8 +827,20 @@
 
 .jury-rationales-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
+}
+
+@media (max-width: 1000px) {
+  .jury-rationales-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .jury-rationales-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .jury-rationale-card {
@@ -868,9 +880,36 @@
   overflow-wrap: anywhere;
 }
 
+.jury-rationale-text.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
+}
+
 .jury-rationale-text.is-empty {
   color: var(--muted-2);
   font-style: italic;
+}
+
+.jury-rationale-toggle {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold-2);
+  font: 700 10px/1.5 var(--sans);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.jury-rationale-toggle:hover,
+.jury-rationale-toggle:focus-visible {
+  color: var(--gold);
+  text-decoration: underline;
 }
 
 .player-only-table .result-row {

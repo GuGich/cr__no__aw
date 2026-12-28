@@ -1343,34 +1343,76 @@
     return typeof text === "string" ? text.trim() : "";
   }
 
-  function renderJuryRationales(category) {
-    const cards = STATS.juryMemberNames.map((member) => {
-      const text = juryRationaleFor(category, member);
-      const body = text
-        ? '<p class="jury-rationale-text">' + escapeHtml(text) + "</p>"
-        : '<p class="jury-rationale-text is-empty">Аргументация не заполнена</p>';
+  /* Текст длиннее этого значения показывается свёрнутым (6 строк)
+     с кнопкой «Показать полностью». */
+  const JURY_RATIONALE_CLAMP_LENGTH = 240;
+
+  function juryRationaleCard(category, member) {
+    const text = juryRationaleFor(category, member);
+
+    if (!text) {
       return (
         '<article class="jury-rationale-card">' +
           '<header class="jury-rationale-head">' +
             "<h5>" + escapeHtml(member) + "</h5>" +
           "</header>" +
-          body +
+          '<p class="jury-rationale-text is-empty">Аргументация не заполнена</p>' +
         "</article>"
       );
-    }).join("");
+    }
+
+    const isLong = text.length > JURY_RATIONALE_CLAMP_LENGTH;
+    const textId = "jury-rationale-" + category.id + "-" + member.replace(/[^A-Za-z0-9_-]/g, "");
+    const toggle = isLong
+      ? '<button type="button" class="jury-rationale-toggle"' +
+          ' aria-expanded="false" aria-controls="' + escapeHtml(textId) + '">Показать полностью</button>'
+      : "";
 
     return (
-      '<section class="jury-rationales" aria-label="Аргументация жюри по номинации ' + escapeHtml(category.title) + '">' +
+      '<article class="jury-rationale-card">' +
+        '<header class="jury-rationale-head">' +
+          "<h5>" + escapeHtml(member) + "</h5>" +
+        "</header>" +
+        '<p class="jury-rationale-text' + (isLong ? " is-clamped" : "") + '" id="' + escapeHtml(textId) + '">' +
+          escapeHtml(text) +
+        "</p>" +
+        toggle +
+      "</article>"
+    );
+  }
+
+  function renderJuryRationales(category) {
+    const cards = STATS.juryMemberNames
+      .map((member) => juryRationaleCard(category, member))
+      .join("");
+
+    return (
+      '<section class="jury-rationales" aria-label="Аргументация членов жюри по номинации ' + escapeHtml(category.title) + '">' +
         '<div class="jury-rationales-head">' +
-          "<div>" +
-            '<p class="category-kicker">Аргументация жюри</p>' +
-            "<h4>Почему так расставлены места</h4>" +
-          "</div>" +
-          '<p class="jury-rationales-note">Одна общая аргументация на номинацию от каждого члена жюри. Места по номинации — в таблице выше.</p>' +
+          "<h4>Аргументация членов жюри</h4>" +
+          '<p class="jury-rationales-note">Одна общая аргументация на номинацию. Места по номинации — в таблице выше.</p>' +
         "</div>" +
         '<div class="jury-rationales-grid">' + cards + "</div>" +
       "</section>"
     );
+  }
+
+  function toggleJuryRationale(button) {
+    const card = button.closest(".jury-rationale-card");
+    const text = card && card.querySelector(".jury-rationale-text");
+    if (!text) return;
+    const expanded = text.classList.toggle("is-clamped") === false;
+    button.setAttribute("aria-expanded", expanded ? "true" : "false");
+    button.textContent = expanded ? "Свернуть" : "Показать полностью";
+  }
+
+  function bindJuryRationaleToggles() {
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest && event.target.closest(".jury-rationale-toggle");
+      if (!button) return;
+      event.preventDefault();
+      toggleJuryRationale(button);
+    });
   }
 
   function renderPlayerOnly(container, category) {
@@ -1650,6 +1692,7 @@
   function init() {
     if (initialized) return;
     initialized = true;
+    bindJuryRationaleToggles();
 
     const updated = $("#statUpdated");
     if (updated) updated.textContent = STATS.updated;
