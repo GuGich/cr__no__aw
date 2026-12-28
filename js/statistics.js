@@ -1344,9 +1344,6 @@
   }
 
   function renderJuryRationales(category) {
-    const hasAny = STATS.juryMemberNames.some((member) => juryRationaleFor(category, member));
-    if (!hasAny) return "";
-
     const cards = STATS.juryMemberNames.map((member) => {
       const text = juryRationaleFor(category, member);
       const body = text
