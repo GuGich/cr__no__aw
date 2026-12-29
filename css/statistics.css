@@ -378,6 +378,10 @@
 }
 
 /* ---------- Импортированные результаты ---------- */
+.source-note:empty {
+  display: none;
+}
+
 .source-note {
   margin: 14px 0 0;
   color: var(--muted-2);
@@ -841,6 +845,10 @@
   .jury-rationales-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.jury-rationale-card.is-expanded {
+  grid-column: 1 / -1;
 }
 
 .jury-rationale-card {
